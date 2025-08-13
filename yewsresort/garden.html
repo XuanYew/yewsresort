@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Garden Suite</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2285%22>🌿</text></svg>">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background: #f0fff0;
+      color: #4caf50;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    img {
+      max-width: 90%;
+      border-radius: 12px;
+      border: 4px solid #c8e6c9;
+      box-shadow: 0 0 18px #a5d6a7;
+      margin: 1rem auto;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 2rem;
+      background: #81c784;
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+    }
+
+    .book-btn {
+      background: #ff9800;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    .book-btn:hover {
+      background: #e68a00;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px #4caf50;
+      text-align: left;
+      color: #333;
+    }
+
+    .modal-content h2 {
+      color: #4caf50;
+    }
+
+    .modal-content label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    .modal-content input[type="text"],
+    .modal-content input[type="email"],
+    .modal-content input[type="date"],
+    .modal-content input[type="number"],
+    .modal-content input[type="submit"] {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .modal-content input[type="submit"] {
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal-content input[type="submit"]:hover {
+      background-color: #e68a00;
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      color: #888;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌿 Garden Suite</h1>
+  <p>Tranquil garden view, luxury king bed — <strong>$120/night</strong></p>
+  <img src="https://media.istockphoto.com/id/1299710067/photo/double-bedroom-with-sea-view.jpg?s=2048x2048&w=is&k=20&c=pHdHtIdkiiOBkH0zXR709CqBlyyPRKBg94ARhYK1wyo=" alt="Garden Suite" />
+  <p>Surrounded by serene greenery, our Garden Suite offers a peaceful escape with a comfortable luxury king-sized bed and soothing decor.</p>
+
+  <a href="index.html">← Back to Main Page</a>
+  <a class="book-btn" id="openModal">Book Now</a>
+
+  <!-- Modal -->
+  <div id="registrationModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>Book Your Stay</h2>
+      <form action="http://localhost/yewsresort/booking.php" method="POST">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone" placeholder="+60 12-345 6789" required />
+
+        <label for="checkin">Check-in Date:</label>
+        <input type="date" id="checkin" name="checkin" required />
+
+        <label for="checkout">Check-out Date:</label>
+        <input type="date" id="checkout" name="checkout" required />
+
+        <label for="guests">Number of Guests:</label>
+        <input type="number" id="guests" name="guests" min="1" required />
+
+        <input type="hidden" name="room" value="Garden Suite" />
+
+        <input type="submit" value="Confirm Booking" />
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('registrationModal');
+    const openBtn = document.getElementById('openModal');
+    const closeBtn = document.getElementById('closeModal');
+
+    openBtn.onclick = () => {
+      modal.style.display = 'block';
+    };
+
+    closeBtn.onclick = () => {
+      modal.style.display = 'none';
+    };
+
+    window.onclick = (event) => {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const checkin = document.getElementById('checkin').value;
+      const checkout = document.getElementById('checkout').value;
+      if (checkin && checkout && new Date(checkout) <= new Date(checkin)) {
+        alert('Check-out date must be after check-in date.');
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

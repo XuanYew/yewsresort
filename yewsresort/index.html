@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yew's Resort</title>
+  <style>
+    html {
+  scroll-behavior: smooth;
+}
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    video.bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      color: #ffdd57;
+    }
+    nav {
+      margin-top: 1rem;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #ffdd57;
+    }
+    section {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 2rem;
+      margin: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .gallery img {
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+    .room, .review-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 10px;
+    }
+    .stars {
+      color: gold;
+      font-size: 1.2rem;
+    }
+    form label, form input, form select, form button, textarea {
+      display: block;
+      margin: 10px 0;
+      width: 100%;
+      max-width: 400px;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 6px;
+    }
+    form button {
+      background: #ffdd57;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #ffe580;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.8);
+      color: #ccc;
+    }
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop class="bg-video">
+    <source src=" https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?_gl=1*1b022rj*_ga*MTI0NzgyMzQzNy4xNzU0OTkxNTQ0*_ga_8JE65Q40S6*czE3NTQ5OTE1NDQkbzEkZzEkdDE3NTQ5OTE1NTAkajU0JGwwJGgw" type="video/mp4">
+  </video>
+
+  <header>
+    <h1>Yew's Resort</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact-section">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Welcome to Yew's Resort – a tropical paradise where luxury meets serenity. With ocean views, exotic gardens, and warm service, your comfort is our priority.</p>
+    <ul>
+      <li>🏖️ Direct Beach Access</li>
+      <li>🕐 Check-in: 2:00PM | Check-out: 12:00PM</li>
+      <li>📶 Free Wi-Fi (Password provided upon booking confirmation)</li>
+      <li>🍽️ Complimentary breakfast and drinks</li>
+    </ul>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://media.istockphoto.com/id/1256296335/photo/a-romantic-couple-on-summer-vacation-enjos-the-sunset-over-the-mediterranean-sea-by-the-pool.jpg?s=2048x2048&w=is&k=20&c=wwImyJ6DFSsJfBr_GEAdKmHe3-UGvOwmroHydXrxykw=" alt="Pool">
+      <img src="https://media.istockphoto.com/id/1299710067/photo/double-bedroom-with-sea-view.jpg?s=2048x2048&w=is&k=20&c=pHdHtIdkiiOBkH0zXR709CqBlyyPRKBg94ARhYK1wyo=" alt="Room">
+      <img src="https://media.istockphoto.com/id/907633960/photo/lobby-entrance-with-reception-desk-and-lounge-area.jpg?s=612x612&w=0&k=20&c=rGw13Hy03S2qVpVelfIl1zSmtH_UXZsJchFjfr-qSHU=" alt="Lobby">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cmVzb3J0fGVufDB8fDB8fHww" alt="View">
+    </div>
+  </section>
+
+  <section id="rooms">
+    <h2>Our Rooms</h2>
+    <div class="room">
+      <h3><a href="deluxe.html">🌅 Deluxe Ocean View</a></h3>
+      <p>Balcony, king bed, sea view — <strong>$180/night</strong></p>
+    </div>    
+    <div class="room">
+      <h3><a href="garden.html">🌿 Garden Suite</a></h3>
+      <p>Tranquil garden view, luxury king bed — <strong>$120/night</strong></p>
+    </div>
+    
+    <div class="room">
+      <h3><a href="presidential.html">🏰 Presidential Suite</a></h3>
+      <p>Spa tub, private lounge, ocean panorama — <strong>$250/night</strong></p>
+    </div>    
+  </section>
+<section id="reviews">
+  <h2>Guest Reviews</h2>
+  <div class="review-card">
+    <div class="stars">★★★★★</div>
+    <p>"Perfect getaway! The beach, room, and food were amazing."</p>
+    <div>– Sarah M.</div>
+  </div>
+  <div class="review-card">
+    <div class="stars">★★★★☆</div>
+    <p>"Beautiful views, relaxing spa. The Wi-Fi could be faster."</p>
+    <div>– Jamal & Priya</div>
+  </div>
+  <div class="review-card">
+    <div class="stars">★★★★★</div>
+    <p>"Impeccable service and great amenities. Highly recommended!"</p>
+    <div>– Alex P.</div>
+  </div>
+
+  <!-- Hidden reviews -->
+  <div id="more-reviews" style="display: none;">
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>"Loved the private beach area and the buffet was delicious!"</p>
+      <div>– Clara W.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Incredible staff and top-notch cleanliness. Worth every penny."</p>
+      <div>– Marcus L.</div>
+    </div>
+  </div>
+
+  <button id="more-reviews-btn" style="margin-top: 1rem; padding: 10px 20px; font-weight: bold; border: none; background: #ffb6b9; color: white; border-radius: 8px; cursor: pointer;">More Reviews</button>
+</section>
+
+
+  <section id="map">
+    <h2>Our Location</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.935031032583!2d105.81638027505363!3d21.035761587577335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab81f387d19f%3A0x3f5dc3c348f46259!2sGolden%20Palm%20Resort!5e0!3m2!1sen!2smy!4v1721282108931!5m2!1sen!2smy" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+  <section id="contact-section" style="display: flex; justify-content: space-between; padding: 2rem; background: linear-gradient(90deg, #f9d6e5 0%, #b5ead7 100%); flex-wrap: wrap; border-top: 3px dashed #fff0f6; box-shadow: 0 -4px 16px rgba(255,182,193,0.2); font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif; color: #ff6f91;">
+  <!-- QR Code -->
+  <div style="flex: 1; min-width: 250px;">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://youtu.be/dQw4w9WgXcQ" alt="QR Code to app" style="border: 5px solid #ffb6b9; border-radius: 12px;">
+  </div>
+
+  <!-- App Download Text -->
+  <div style="flex: 2; min-width: 250px; padding-left: 2rem;">
+    <h3 style="margin-bottom: 1rem;">📱 Download Our App</h3>
+    <p style="margin-bottom: 1.2rem;">For easy mobile access and exclusive deals, download our resort app!</p>
+    <div style="display: flex; gap: 20px;">
+      <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store" style="height: 50px;"></a>
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" style="height: 50px;"></a>
+    </div>
+  </div>
+</section>
+<!-- Keep all your existing HTML unchanged until after the #map section -->
+<!-- Then add this BEFORE the <footer> tag -->
+<section style="display: flex; justify-content: space-between; padding: 2rem; background: linear-gradient(90deg, #ffb6b9 0%, #b5ead7 100%); flex-wrap: wrap; border-top: 3px dashed #fff0f6; box-shadow: 0 -4px 16px rgba(255,182,193,0.2); font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif; color: #ff6f91;">
+
+  <!-- Contact Us Section -->
+  <div style="flex: 1; min-width: 250px;">
+    <h3 style="margin-bottom: 1rem;">📞 Contact Us</h3>
+    <ul style="list-style: none; padding: 0; line-height: 1.6;">
+      <li>Customer Support</li>
+      <li>More Service Info</li>
+    </ul>
+    <div style="margin-top: 1.2rem;">
+      <a href="#" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" style="width: 36px; margin-right: 12px;">
+      </a>
+      <a href="https://www.instagram.com/yews.hotel/" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" style="width: 36px; margin-right: 12px;">
+      </a>
+      <a href="https://www.youtube.com/channel/UC-Y0R897viNWf1Uw-5yVnCw" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" style="width: 36px;">
+      </a>
+    </div>
+  </div>
+
+  <!-- Payment Methods Section -->
+  <div style="flex: 1; min-width: 250px; text-align: right;">
+    <h3 style="margin-bottom: 1rem;">💳 Payment Methods</h3>
+    <div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" style="width: 50px; height: 32px; object-fit: contain;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" style="width: 50px; height: 32px; object-fit: contain;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard" style="width: 50px; height: 32px; object-fit: contain;">
+    </div>
+  </div>
+
+</section>
+
+
+
+<!-- Add this just before the closing </body> tag for "More Reviews" functionality -->
+<script>
+  // Handle "More Reviews" button
+  document.addEventListener("DOMContentLoaded", function () {
+    const moreBtn = document.getElementById("more-reviews-btn");
+    const moreReviews = document.getElementById("more-reviews");
+
+    if (moreBtn && moreReviews) {
+      moreBtn.addEventListener("click", function () {
+        moreReviews.style.display = 'block';
+        moreBtn.style.display = 'none';
+      });
+    }
+  });
+</script>
+
+  <footer>
+    <p>&copy; 2025 Yew's Resort. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('booking-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const roomRate = parseInt(form.room.value);
+      const checkin = new Date(form.checkin.value);
+      const checkout = new Date(form.checkout.value);
+      const diff = (checkout - checkin) / (1000 * 60 * 60 * 24);
+      if (diff <= 0) {
+        alert('Invalid dates.');
+        return;
+      }
+      const total = diff * roomRate;
+      document.getElementById('booking-result').innerHTML =
+        `<h3>Total: $${total}</h3><p>Wi-Fi password will be emailed after confirmation.</p>`;
+    });
+  </script>
+    <script>
+    function createFloatingHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = window.innerHeight + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    setInterval(createFloatingHeart, 1000);
+  </script>
+
+</body>
+</html>
+<style>
+  body {
+    background: linear-gradient(135deg, #f8e1f4 0%, #ffe0ec 50%, #fcb7d4 100%);
+    color: #6d2777;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    }
+    body::before {
+    content: "";
+    position: fixed;
+    top: -80px;
+    left: -80px;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle at 60% 40%, #ffb6b9 0%, #fff0f6 80%, transparent 100%);
+    z-index: 0;
+    opacity: 0.7;
+    pointer-events: none;
+    filter: blur(10px);
+    }
+    body::after {
+    content: "";
+    position: fixed;
+    bottom: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle at 40% 60%, #b5ead7 0%, #f9d6e5 80%, transparent 100%);
+    z-index: 0;
+    opacity: 0.6;
+    pointer-events: none;
+    filter: blur(12px);
+    }
+    header {
+    background: linear-gradient(90deg, rgba(255,182,193,0.92) 0%, rgba(255,236,179,0.92) 100%);
+    box-shadow: 0 4px 24px rgba(255,182,193,0.18);
+    border-bottom: 4px dotted #ffb6b9;
+    position: relative;
+    z-index: 2;
+    }
+    header h1 {
+    color: #ff6f91;
+    text-shadow: 2px 2px 12px #fff0f6, 0 0 10px #ffb6b9;
+    letter-spacing: 2px;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    margin-bottom: 0.3em;
+    animation: popIn 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+    @keyframes popIn {
+    0% { transform: scale(0.7) rotate(-8deg); opacity: 0; }
+    80% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); }
+    }
+    nav {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    }
+    nav a {
+    color: #fff;
+    background: linear-gradient(90deg, #ffb6b9 0%, #b5ead7 100%);
+    border-radius: 16px;
+    padding: 10px 22px;
+    margin: 0 8px;
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
+    box-shadow: 0 2px 8px #ffb6b9;
+    border: 2px dashed #fff0f6;
+    position: relative;
+    z-index: 2;
+    }
+    nav a:hover {
+    background: linear-gradient(90deg, #f9d6e5 0%, #ffb6b9 100%);
+    color: #ff6f91;
+    box-shadow: 0 4px 16px #ffb6b9;
+    transform: scale(1.07) rotate(-2deg);
+    text-decoration: underline wavy #ff6f91 2px;
+    }
+    section {
+    background: linear-gradient(120deg, rgba(255,255,255,0.7) 0%, rgba(255,236,179,0.3) 100%);
+    border: 2px dashed #ffb6b9;
+    box-shadow: 0 0 24px 0 rgba(255,182,193,0.13);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 1s;
+    }
+    @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px);}
+    100% { opacity: 1; transform: translateY(0);}
+    }
+    section h2 {
+    color: #ff6f91;
+    text-shadow: 1px 1px 8px #fff0f6;
+   font-family: 'Playfair Display', serif;
+
+    font-size: 2.1rem;
+    margin-bottom: 0.7em;
+    letter-spacing: 1px;
+    }
+    .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+    }
+    .gallery img {
+    border: 4px solid #ffb6b9;
+    box-shadow: 0 0 18px #b5ead7;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    background: #fff0f6;
+    filter: drop-shadow(0 0 8px #b5ead7);
+    cursor: pointer;
+    }
+    .gallery img:hover {
+    transform: scale(1.09) rotate(-2deg);
+    box-shadow: 0 0 32px #ffb6b9, 0 0 12px #fff;
+    border-color: #ff6f91;
+    filter: brightness(1.08) drop-shadow(0 0 16px #ff6f91);
+    }
+    .room, .review-card {
+    background: linear-gradient(90deg, rgba(255,236,179,0.25) 0%, rgba(255,182,193,0.18) 100%);
+    border-left: 8px solid #b5ead7;
+    color: #ff6f91;
+font-family: 'Playfair Display', serif;
+
+    box-shadow: 0 2px 12px #fff0f6;
+    margin-bottom: 1.2rem;
+    position: relative;
+    overflow: hidden;
+    }
+    .room::before, .review-card::before {
+    content: "★";
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 2.2rem;
+    color: #b5ead7;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+    }
+    .stars {
+    color: #ffb6b9;
+    text-shadow: 1px 1px 6px #b5ead7;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    }
+    form label {
+    color: #ff6f91;
+    font-weight: bold;
+font-family: 'Playfair Display', serif;
+
+    margin-bottom: 0.2em;
+    }
+    form input, form select, textarea {
+    background: #fff0f6;
+    color: #ff6f91;
+    border: 2px dashed #b5ead7;
+font-family: 'Playfair Display', serif;
+
+    margin-bottom: 0.7em;
+    box-shadow: 0 1px 6px #b5ead7;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    form input:focus, form select:focus, textarea:focus {
+    border-color: #ff6f91;
+    box-shadow: 0 0 12px #ff6f91;
+    outline: none;
+    }
+    form button {
+    background: linear-gradient(90deg, #ffb6b9 0%, #b5ead7 100%);
+    color: #fff;
+    border: none;
+    font-weight: bold;
+   font-family: 'Playfair Display', serif;
+
+    box-shadow: 0 2px 8px #ffb6b9;
+    border-radius: 16px;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    padding: 0.7em 2em;
+    margin-top: 0.5em;
+    font-size: 1.1em;
+    }
+    form button:hover {
+    background: linear-gradient(90deg, #b5ead7 0%, #ffb6b9 100%);
+    color: #ff6f91;
+    transform: scale(1.06);
+    box-shadow: 0 4px 16px #ff6f91;
+    }
+    footer {
+    background: linear-gradient(90deg, #b5ead7 0%, #ffb6b9 100%);
+    color: #ff6f91;
+    border-top: 2px dashed #ffb6b9;
+font-family: 'Playfair Display', serif;
+
+    font-size: 1.1em;
+    letter-spacing: 1px;
+    box-shadow: 0 -2px 12px #b5ead7;
+    position: relative;
+    z-index: 2;
+    }
+    iframe {
+    border: 3px solid #b5ead7;
+    box-shadow: 0 0 18px #b5ead7;
+    border-radius: 16px;
+    margin-top: 1em;
+    }
+    /* Cute floating hearts */
+    .floating-heart {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    animation: floatHeart 4s linear forwards;
+    opacity: 0.7;
+    }
+    @keyframes floatHeart {
+    0% { transform: translateY(0) scale(1);}
+    80% { opacity: 0.8;}
+    100% { transform: translateY(-180px) scale(1.2); opacity: 0;}
+    }
